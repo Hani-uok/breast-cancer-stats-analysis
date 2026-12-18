@@ -69,6 +69,19 @@ def testing(df,kind,feature,other="mean texture",reference=14,threshold=14,group
         result=stats.spearmanr(df[feature],df[other]); h0="Population rank correlation equals zero"; detail=f"{feature} versus {other}. Coefficient measures monotonic association."
     else: raise ValueError("Unknown test")
     return float(result.statistic),float(result.pvalue),h0,detail
+def cohens_d(df, feature="mean radius"):
+    a = df.loc[df.diagnosis == "Malignant", feature]
+    b = df.loc[df.diagnosis == "Benign", feature]
+
+    n1 = len(a)
+    n2 = len(b)
+
+    pooled_std = np.sqrt(
+        ((n1 - 1) * a.var() + (n2 - 1) * b.var())
+        / (n1 + n2 - 2)
+    )
+
+    return float((a.mean() - b.mean()) / pooled_std)
 def plot(df,kind,feature="mean radius",other="mean texture",bins=24):
     fig=Figure(figsize=(8.4,4.8),facecolor="#ffffff",layout="constrained"); ax=fig.add_subplot()
     if kind=="Histogram":
