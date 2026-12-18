@@ -15,3 +15,36 @@ jupyter notebook analysis.ipynb
 The app is a desktop GUI; it runs locally, without a medical prediction model or internet access. The bundled dataset is shared under CC BY 4.0. It contains 569 rows, 30 measured features and the diagnosis label (ID is omitted by the scikit-learn distribution).
 
 **Data source:** Wolberg, W., Mangasarian, O., Street, N., & Street, W. (1993). Breast Cancer Wisconsin (Diagnostic). UCI Machine Learning Repository. https://doi.org/10.24432/C5DW2B
+
+## What is included
+- `dataset/wdbc.csv`: 569 observations with diagnosis and 30 measurements.
+- `stats_core.py`: reusable statistical functions.
+- `analysis.ipynb`: executed notebook, with explanations and plots.
+- `app.py`: interactive Tkinter GUI with four required tabs.
+- `final_report.pdf`: final research report.
+- `presentation_final.pptx`: classroom slide deck.
+- `figures/`: reproducible charts and all-feature descriptive statistics.
+- `test_statistics.py`: six automated correctness checks.
+
+## GUI screenshots
+
+| Data explorer | Descriptive and visuals |
+|---|---|
+| ![Data explorer](screenshots/data_explorer.png) | ![Histogram](screenshots/descriptive_visuals.png) |
+| **Probability calculator** | **Hypothesis testing lab** |
+| ![Probability calculator](screenshots/probability_calculator.png) | ![Hypothesis lab](screenshots/hypothesis_lab.png) |
+
+## Test
+```sh
+python test_statistics.py
+python app.py
+```
+
+The GUI uses the same statistical functions as the notebook. It supports diagnosis/variable filters, IQR outliers, interactive charts, fitted normal and binomial probabilities, and multiple tests with live alpha interpretation.
+
+## Statistical interpretation
+The source population is limited. A p-value is not the probability the null hypothesis is true. An observed malignant fraction is not a clinical estimate; radius 14 is an illustrative threshold. No classifier is trained.
+
+## Versions
+- v1.0-notebook: core notebook and report.
+- v2.0-gui: GUI, screenshots, tests and presentation.
