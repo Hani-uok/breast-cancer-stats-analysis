@@ -58,3 +58,15 @@ The descriptive summary includes skewness and coefficient of variation.
 ## Versions
 - v1.0-notebook: core notebook and report.
 - v2.0-gui: GUI, screenshots, tests and presentation.
+
+
+### Effect Size (Cohen's d)
+
+Cohen's d measures the standardized difference between the means of malignant and benign groups.
+
+- 0.2: Small effect.
+- 0.5: Medium effect.
+- 0.8: Large effect.
+
+These thresholds are general guidelines.
+A positive value means the malignant group has a higher mean.
