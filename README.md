@@ -45,6 +45,16 @@ The GUI uses the same statistical functions as the notebook. It supports diagnos
 ## Statistical interpretation
 The source population is limited. A p-value is not the probability the null hypothesis is true. An observed malignant fraction is not a clinical estimate; radius 14 is an illustrative threshold. No classifier is trained.
 
+### Additional descriptive measures
+
+The descriptive summary includes skewness and coefficient of variation.
+
+- Skewness measures the asymmetry of a distribution.
+- Positive skewness indicates a longer right tail.
+- Negative skewness indicates a longer left tail.
+- The coefficient of variation compares standard deviation to the mean as a percentage.
+- A larger coefficient of variation indicates greater relative variability for positive means.
+
 ## Versions
 - v1.0-notebook: core notebook and report.
 - v2.0-gui: GUI, screenshots, tests and presentation.
