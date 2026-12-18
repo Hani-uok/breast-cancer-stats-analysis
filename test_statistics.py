@@ -23,6 +23,26 @@ class StatisticalTests(unittest.TestCase):
             self.assertLess(testing(self.df,k,"mean radius")[1],.05)
         for k in ["Pearson correlation","Spearman correlation"]:
             self.assertGreater(testing(self.df,k,"mean radius","mean perimeter")[0],.99)
+    def test_descriptive_shape_metrics(self):
+        summary = describe(self.df).loc["mean radius"]
+
+        expected_skewness = self.df["mean radius"].skew()
+
+        expected_cv = (
+            self.df["mean radius"].std(ddof=1)
+            / self.df["mean radius"].mean()
+            * 100
+        )
+
+        self.assertAlmostEqual(
+            summary["skewness"],
+            expected_skewness
+        )
+
+        self.assertAlmostEqual(
+            summary["coefficient of variation (%)"],
+            expected_cv
+        )
     def test_charts(self):
         for k in ["Histogram","Box Plot","Bar Chart","Scatter Plot","Heatmap","Normal Q-Q"]:
             self.assertTrue(plot(self.df,k).axes)

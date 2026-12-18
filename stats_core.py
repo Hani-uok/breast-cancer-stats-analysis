@@ -21,6 +21,11 @@ def describe(df):
         data[f]={"mean":s.mean(),"median":s.median(),"mode":modes.iloc[0] if frequency>1 else np.nan,
                  "mode count":len(modes) if frequency>1 else 0,"mode frequency":frequency,
                  "range":s.max()-s.min(),"variance":s.var(ddof=1),"std":s.std(ddof=1),
+                 "skewness": s.skew(),
+"coefficient of variation (%)": (
+    s.std(ddof=1) / s.mean() * 100
+    if s.mean() != 0 else np.nan
+),
                  "min":s.min(),"Q1":s.quantile(.25),"Q2":s.quantile(.5),"Q3":s.quantile(.75),
                  "P10":s.quantile(.1),"P90":s.quantile(.9),"max":s.max(),"IQR outliers":outliers(s).sum()}
     return pd.DataFrame(data).T
