@@ -50,7 +50,7 @@ def testing(df,kind,feature,other="mean texture",reference=14,threshold=14,group
         s=df[feature] if group=="All" else df.loc[df.diagnosis.eq(group),feature]
         result=stats.ttest_1samp(s,reference); h0=f"Mean of {feature} ({group}) equals {reference:g}"; detail=f"Observed mean = {s.mean():.4g}; n={len(s)}. Assumes independent observations; t-test is robust with large samples."
     elif kind=="Welch independent t-test":
-        result=stats.ttest_ind(a,b,equal_var=False); h0=f"Benign and malignant mean {feature} are equal"; detail=f"Benign mean = {a.mean():.4g}; malignant mean = {b.mean():.4g}. Welch test allows unequal variances."
+        result=stats.ttest_ind(a,b,equal_var=False); h0=f"Population means of {feature} are equal across diagnosis groups"; detail=f"Benign mean = {a.mean():.4g}; malignant mean = {b.mean():.4g}. Welch test allows unequal variances."
     elif kind=="One-way ANOVA":
         result=stats.f_oneway(a,b); h0=f"Group means of {feature} are equal"; detail="Two diagnosis groups. Classical ANOVA assumes independent, roughly normal residuals and equal group variances; use Welch for unequal variances."
     elif kind=="Chi-square test":
@@ -91,3 +91,4 @@ def plot(df,kind,feature="mean radius",other="mean texture",bins=24):
         s=df.loc[df.diagnosis.eq("Benign"),feature]; (osm,osr),(slope,intercept,r)=stats.probplot(s)
         ax.scatter(osm,osr,s=14,c=COLORS["Benign"]);ax.plot(osm,slope*osm+intercept,c="#CE5472");ax.set(xlabel="Theoretical quantiles",ylabel="Observed quantiles",title=f"Normal Q-Q: benign {feature}")
     ax.spines[["top","right"]].set_visible(False); ax.grid(alpha=.12,axis="y");return fig
+
