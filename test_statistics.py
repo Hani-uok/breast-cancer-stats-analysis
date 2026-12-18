@@ -43,6 +43,13 @@ class StatisticalTests(unittest.TestCase):
             summary["coefficient of variation (%)"],
             expected_cv
         )
+    def test_cohens_d(self):
+        data = pd.DataFrame({
+            "diagnosis": ["Malignant"] * 3 + ["Benign"] * 3,
+            "mean radius": [4, 5, 6, 1, 2, 3]
+        })
+        result = cohens_d(data, "mean radius")
+        self.assertAlmostEqual(result, 3.0)
     def test_charts(self):
         for k in ["Histogram","Box Plot","Bar Chart","Scatter Plot","Heatmap","Normal Q-Q"]:
             self.assertTrue(plot(self.df,k).axes)
