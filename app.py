@@ -106,6 +106,10 @@ class App(tk.Tk):
             a=float(alpha.get());n=int(nn.get())
             if not 2<=n<=len(df):raise ValueError("Sample size must be between 2 and 569.")
             s,pv,h0,details=testing(df,kind.get(),f.get(),other.get(),float(ref.get()),float(ref.get()),group.get());ci,_=sample_ci(df,f.get(),n)
+            if kind.get() == "Welch independent t-test":
+                d = cohens_d(df, f.get())
+                details += f"\nCohen's d: {d:.4f}"
+	
             decision="Reject H0" if pv<a else "Fail to reject H0"; p_display = "< 1e-300 (numerical underflow)" if pv == 0 else f"{pv:.7g}"
             self.show(out,f"{kind.get().upper()}\n\nH0: {h0}\nH1: The corresponding difference or association is nonzero.\n\nTest statistic: {s:.7g}\np-value: {p_display}\nSignificance level: {a}\nDecision: {decision}\n\n{details}\n\nA p-value measures how surprising data at least this extreme would be under H0 and the test assumptions. It is not the probability H0 is true.\n\n95% CONFIDENCE INTERVAL (seed 42, simple random sample)\nn = {n}   sample mean = {ci['mean']:.5g}   sample SD = {ci['sample sd']:.5g}\nCI: [{ci['lower']:.6g}, {ci['upper']:.6g}]\nUnder repeated sampling from an appropriate population, about 95% of such intervals cover the true mean. The dataset is not a random global sample.")
         ttk.Button(r2,text="Run test",command=lambda:self.safely(run)).pack(side="left",padx=8);run()
