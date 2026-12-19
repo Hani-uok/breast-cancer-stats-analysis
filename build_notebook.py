@@ -42,6 +42,7 @@ code(r"""for f in ['mean radius','mean texture','mean area','mean smoothness']:
     print(group_stats(df,f).round(5).to_string())
 print('\nMean radius IQR outliers:',outliers(df['mean radius']).sum())""")
 md("Mean radius, area and texture tend to be higher in malignant observations; smoothness shows a smaller difference. Compare within each variable, because their scales differ. IQR flags unusual measurements, not invalid data.")
+md("Mean radius has a positive skewness of 0.94238, indicating a right-skewed distribution. Its coefficient of variation is 24.94%, meaning its standard deviation is approximately 24.94% of its mean.")
 md("## 3. Visualizations")
 for kind,interpret,feat,other in [
 ("Histogram","The radius distributions overlap but malignant cases are shifted toward larger values.","mean radius","mean texture"),
