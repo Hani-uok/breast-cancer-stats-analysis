@@ -49,17 +49,35 @@ class App(tk.Tk):
         tree=ttk.Treeview(top,show="headings");ys=ttk.Scrollbar(top,orient="vertical",command=tree.yview);xs=ttk.Scrollbar(top,orient="horizontal",command=tree.xview)
         tree.configure(yscrollcommand=ys.set,xscrollcommand=xs.set);ys.pack(side="right",fill="y");xs.pack(side="bottom",fill="x");tree.pack(fill="both",expand=True)
         out=self.output(bottom)
+        displayed_data = df
         def update():
+            nonlocal displayed_data
             d=df if g.get()=="All" else df[df.diagnosis.eq(g.get())]; col=f.get()
             if mode.get()=="IQR outliers":d=d[outliers(d[col])]
             if mode.get()=="Missing values":d=d[d.isna().any(axis=1)]
             cols=["diagnosis",col]+[x for x in fts if x!=col];tree["columns"]=cols
+            displayed_data = d[cols]
             for c in cols:tree.heading(c,text=c);tree.column(c,width=135,anchor="center")
             tree.delete(*tree.get_children())
             for record in d[cols].itertuples(index=False,name=None):tree.insert("","end",values=record)
             info.config(text=f"{len(d)} displayed rows    |    Missing cells: {df.isna().sum().sum()}    |    Duplicate records: {df.duplicated().sum()}    |    IQR flags in full dataset: {outliers(df[col]).sum()}")
             if d.empty:self.show(out,"No matching records.")
             else:self.show(out,describe(d).loc[col].round(5).to_string()+"\n\nMode: first tied mode is shown; mode count indicates tied values. Outliers are flags, not errors.")
+        def export_csv():
+            if displayed_data.empty:
+                messagebox.showwarning("Export", "No records to export.")
+                return
+
+            path = filedialog.asksaveasfilename(
+                defaultextension=".csv",
+                filetypes=[("CSV files", "*.csv")]
+            )
+
+            if path:
+                displayed_data.to_csv(path, index=False)
+                messagebox.showinfo("Export", "CSV saved successfully.")
+
+        ttk.Button(r,text="Export CSV",command=lambda:self.safely(export_csv)).pack(side="left",padx=8)
         ttk.Button(r,text="Apply",command=lambda:self.safely(update)).pack(side="left",padx=8);update()
     def visuals(self):
         p=self.tab("02  Descriptive & Visuals");r=self.row(p)
