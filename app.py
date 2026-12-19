@@ -57,7 +57,7 @@ class App(tk.Tk):
             if mode.get()=="Missing values":d=d[d.isna().any(axis=1)]
             cols=["diagnosis",col]+[x for x in fts if x!=col];tree["columns"]=cols
             displayed_data = d[cols]
-            for c in cols:tree.heading(c,text=c);tree.column(c,width=135,anchor="center")
+            for c in cols:tree.heading(c,text=c);tree.column(c,width=170,anchor="center",stretch=False)
             tree.delete(*tree.get_children())
             for record in d[cols].itertuples(index=False,name=None):tree.insert("","end",values=record)
             info.config(text=f"{len(d)} displayed rows    |    Missing cells: {df.isna().sum().sum()}    |    Duplicate records: {df.duplicated().sum()}    |    IQR flags in full dataset: {outliers(df[col]).sum()}")
