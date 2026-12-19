@@ -70,3 +70,9 @@ Cohen's d measures the standardized difference between the means of malignant an
 
 These thresholds are general guidelines.
 A positive value means the malignant group has a higher mean.
+## GUI Improvements
+
+- Cohen's d is displayed in the Hypothesis Testing Lab.
+- Filtered dataset records can be exported to CSV.
+- Data Explorer supports readable columns and horizontal scrolling.
+- Automated GUI testing verifies filtered CSV exports.

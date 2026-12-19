@@ -49,17 +49,35 @@ class App(tk.Tk):
         tree=ttk.Treeview(top,show="headings");ys=ttk.Scrollbar(top,orient="vertical",command=tree.yview);xs=ttk.Scrollbar(top,orient="horizontal",command=tree.xview)
         tree.configure(yscrollcommand=ys.set,xscrollcommand=xs.set);ys.pack(side="right",fill="y");xs.pack(side="bottom",fill="x");tree.pack(fill="both",expand=True)
         out=self.output(bottom)
+        displayed_data = df
         def update():
+            nonlocal displayed_data
             d=df if g.get()=="All" else df[df.diagnosis.eq(g.get())]; col=f.get()
             if mode.get()=="IQR outliers":d=d[outliers(d[col])]
             if mode.get()=="Missing values":d=d[d.isna().any(axis=1)]
             cols=["diagnosis",col]+[x for x in fts if x!=col];tree["columns"]=cols
-            for c in cols:tree.heading(c,text=c);tree.column(c,width=135,anchor="center")
+            displayed_data = d[cols]
+            for c in cols:tree.heading(c,text=c);tree.column(c,width=170,anchor="center",stretch=False)
             tree.delete(*tree.get_children())
             for record in d[cols].itertuples(index=False,name=None):tree.insert("","end",values=record)
             info.config(text=f"{len(d)} displayed rows    |    Missing cells: {df.isna().sum().sum()}    |    Duplicate records: {df.duplicated().sum()}    |    IQR flags in full dataset: {outliers(df[col]).sum()}")
             if d.empty:self.show(out,"No matching records.")
             else:self.show(out,describe(d).loc[col].round(5).to_string()+"\n\nMode: first tied mode is shown; mode count indicates tied values. Outliers are flags, not errors.")
+        def export_csv():
+            if displayed_data.empty:
+                messagebox.showwarning("Export", "No records to export.")
+                return
+
+            path = filedialog.asksaveasfilename(
+                defaultextension=".csv",
+                filetypes=[("CSV files", "*.csv")]
+            )
+
+            if path:
+                displayed_data.to_csv(path, index=False)
+                messagebox.showinfo("Export", "CSV saved successfully.")
+
+        ttk.Button(r,text="Export CSV",command=lambda:self.safely(export_csv)).pack(side="left",padx=8)
         ttk.Button(r,text="Apply",command=lambda:self.safely(update)).pack(side="left",padx=8);update()
     def visuals(self):
         p=self.tab("02  Descriptive & Visuals");r=self.row(p)
@@ -106,6 +124,10 @@ class App(tk.Tk):
             a=float(alpha.get());n=int(nn.get())
             if not 2<=n<=len(df):raise ValueError("Sample size must be between 2 and 569.")
             s,pv,h0,details=testing(df,kind.get(),f.get(),other.get(),float(ref.get()),float(ref.get()),group.get());ci,_=sample_ci(df,f.get(),n)
+            if kind.get() == "Welch independent t-test":
+                d = cohens_d(df, f.get())
+                details += f"\nCohen's d: {d:.4f}"
+	
             decision="Reject H0" if pv<a else "Fail to reject H0"; p_display = "< 1e-300 (numerical underflow)" if pv == 0 else f"{pv:.7g}"
             self.show(out,f"{kind.get().upper()}\n\nH0: {h0}\nH1: The corresponding difference or association is nonzero.\n\nTest statistic: {s:.7g}\np-value: {p_display}\nSignificance level: {a}\nDecision: {decision}\n\n{details}\n\nA p-value measures how surprising data at least this extreme would be under H0 and the test assumptions. It is not the probability H0 is true.\n\n95% CONFIDENCE INTERVAL (seed 42, simple random sample)\nn = {n}   sample mean = {ci['mean']:.5g}   sample SD = {ci['sample sd']:.5g}\nCI: [{ci['lower']:.6g}, {ci['upper']:.6g}]\nUnder repeated sampling from an appropriate population, about 95% of such intervals cover the true mean. The dataset is not a random global sample.")
         ttk.Button(r2,text="Run test",command=lambda:self.safely(run)).pack(side="left",padx=8);run()
