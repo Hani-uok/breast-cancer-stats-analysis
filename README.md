@@ -24,7 +24,7 @@ The app is a desktop GUI; it runs locally, without a medical prediction model or
 - `final_report.pdf`: final research report.
 - `presentation_final.pptx`: classroom slide deck.
 - `figures/`: reproducible charts and all-feature descriptive statistics.
-- `test_statistics.py`: six automated correctness checks.
+- `test_statistics.py`: eight automated correctness checks.
 
 ## GUI screenshots
 
@@ -37,6 +37,7 @@ The app is a desktop GUI; it runs locally, without a medical prediction model or
 ## Test
 ```sh
 python test_statistics.py
+python test_gui.py
 python app.py
 ```
 
