@@ -80,6 +80,9 @@ code(r"""for kind,feature,other,reference,threshold,group in [
           '\n Decision:', 'Reject H0' if pval < .05 else 'Fail to reject H0',
           '\n',detail,'\n')""")
 md("The one-sample comparison uses 14 as an illustrative benchmark. Welch's test directly compares group means and allows unequal variances. Chi-square assesses association after categorizing radius. ANOVA is shown for two groups and requires equal variances, so Welch is preferred for this comparison. Pearson measures linear association; Spearman measures rank association. The strong positive radius–perimeter correlation is expected from their geometric relationship.")
+md("### Effect Size (Cohen's d)")
+code(r"""print("Cohen's d:", round(cohens_d(df, "mean radius"), 4))""")
+md("Cohen's d is approximately 2.2055, indicating a large standardized difference between malignant and benign mean radius measurements.")
 md("## 6. Discussion and conclusion\n- Malignant observations have substantially greater mean radius and area on average, with considerable overlap.\n- Empirical probabilities, a binomial model with replacement, and a fitted normal distribution demonstrate distinct probability concepts.\n- The tests support diagnosis–radius association and strong radius–perimeter association under their assumptions; they do not establish causation.\n- Limitations: one historical dataset, possible selection bias, class imbalance, correlated features, no clinical validation, and multiple exploratory tests. The dataset does not estimate global prevalence.\n- Conclusion: descriptive and inferential statistics explain group patterns without training a classifier. Results are academic and cannot diagnose individuals.")
 Path('analysis.ipynb').write_text(json.dumps({"cells":cells,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},"language_info":{"name":"python","version":"3"}},"nbformat":4,"nbformat_minor":4},indent=1),encoding="utf-8")
 
