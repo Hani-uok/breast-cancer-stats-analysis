@@ -43,6 +43,29 @@ python app.py
 
 The GUI uses the same statistical functions as the notebook. It supports diagnosis/variable filters, IQR outliers, interactive charts, fitted normal and binomial probabilities, and multiple tests with live alpha interpretation.
 
+## Reading the code
+
+Start with the worked calculations in `analysis.ipynb`, then read the corresponding
+functions in `stats_core.py`. The main statistical operations follow the NumPy and
+SciPy patterns used in the course practice examples:
+
+- Descriptive statistics: `np.mean`, `np.median`, `np.var`, `np.std`,
+  `np.percentile` and the IQR and CV formulas. Use `ddof=1` for sample variance.
+- Probability: count events, divide by the appropriate total, and use
+  `stats.binom.pmf`, `stats.binom.cdf` and `stats.norm.cdf`.
+- Inference: `ttest_1samp`, `ttest_ind(equal_var=False)`,
+  `chi2_contingency(correction=False)`, and `f_oneway`. Compare the p-value
+  with alpha using an if/else decision. The confidence interval uses
+  Student's t rather than Z because the population standard deviation is unknown.
+- Visualizations: Matplotlib plots, embedded in the desktop window using its
+  Figure and Axes interface.
+
+Pandas handles CSV loading, filtering and tables. Tkinter handles the GUI;
+Spearman correlation, Shapiro-Wilk, Q-Q plots and Cohen's d supplement the
+course examples or satisfy the assignment's specific requirements. The
+`build_notebook.py` script is an optional reproducibility helper, not the
+statistical analysis itself.
+
 ## Statistical interpretation
 The source population is limited. A p-value is not the probability the null hypothesis is true. An observed malignant fraction is not a clinical estimate; radius 14 is an illustrative threshold. No classifier is trained.
 
